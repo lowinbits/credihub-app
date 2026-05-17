@@ -1,3 +1,22 @@
 spring:
   application:
     name: credihub-management
+
+  datasource:
+    url: jdbc:mysql://${DB_HOST}:${DB_PORT:3306}/Examen?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: ${DB_USER}
+    password: ${DB_PASS}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    show-sql: false
+
+app:
+  cors:
+    allowed-origin: ${CORS_ALLOWED_ORIGIN:http://localhost:4200}
+
+server:
+  port: 8080
