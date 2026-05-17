@@ -1,0 +1,113 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>{{ STRINGS.newApplication.title }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <!-- Hero header -->
+  <div class="form-hero">
+    <div class="hero-icon-wrap">
+      <ion-icon name="document-text-outline"></ion-icon>
+    </div>
+    <h2 class="hero-title">{{ STRINGS.newApplication.heroTitle }}</h2>
+    <p class="hero-subtitle">{{ STRINGS.newApplication.heroSubtitle }}</p>
+  </div>
+
+  <!-- Form card -->
+  <div class="form-card">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+      <!-- Cédula -->
+      <div class="field-group" [class.field-group--error]="hasError('cedula')">
+        <label class="field-label">
+          {{ STRINGS.newApplication.cedula.label }} <span class="required">*</span>
+        </label>
+        <ion-item class="field-item">
+          <ion-icon slot="start" name="id-card-outline" class="field-icon"></ion-icon>
+          <ion-input
+            formControlName="cedula"
+            type="text"
+            [placeholder]="STRINGS.newApplication.cedula.placeholder"
+            autocomplete="off">
+          </ion-input>
+        </ion-item>
+        <p class="field-hint" [class.field-hint--error]="hasError('cedula')">
+          @if (hasError('cedula')) {
+            <ion-icon name="alert-circle-outline"></ion-icon> {{ getError('cedula') }}
+          } @else {
+            {{ STRINGS.newApplication.cedula.hint }}
+          }
+        </p>
+      </div>
+
+      <!-- Monto -->
+      <div class="field-group" [class.field-group--error]="hasError('monto')">
+        <label class="field-label">
+          {{ STRINGS.newApplication.monto.label }} <span class="required">*</span>
+        </label>
+        <ion-item class="field-item">
+          <ion-icon slot="start" name="cash-outline" class="field-icon"></ion-icon>
+          <ion-input
+            formControlName="monto"
+            type="number"
+            [placeholder]="STRINGS.newApplication.monto.placeholder"
+            [min]="500"
+            [max]="50000">
+          </ion-input>
+          <span slot="end" class="currency-badge">USD</span>
+        </ion-item>
+        <p class="field-hint" [class.field-hint--error]="hasError('monto')">
+          @if (hasError('monto')) {
+            <ion-icon name="alert-circle-outline"></ion-icon> {{ getError('monto') }}
+          } @else {
+            {{ STRINGS.newApplication.monto.hint }}
+          }
+        </p>
+      </div>
+
+      <!-- Plazo -->
+      <div class="field-group" [class.field-group--error]="hasError('plazoMeses')">
+        <label class="field-label">
+          {{ STRINGS.newApplication.plazoMeses.label }} <span class="required">*</span>
+        </label>
+        <ion-item class="field-item">
+          <ion-icon slot="start" name="calendar-outline" class="field-icon"></ion-icon>
+          <ion-input
+            formControlName="plazoMeses"
+            type="number"
+            [placeholder]="STRINGS.newApplication.plazoMeses.placeholder"
+            [min]="6"
+            [max]="60">
+          </ion-input>
+          <span slot="end" class="currency-badge">meses</span>
+        </ion-item>
+        <p class="field-hint" [class.field-hint--error]="hasError('plazoMeses')">
+          @if (hasError('plazoMeses')) {
+            <ion-icon name="alert-circle-outline"></ion-icon> {{ getError('plazoMeses') }}
+          } @else {
+            {{ STRINGS.newApplication.plazoMeses.hint }}
+          }
+        </p>
+      </div>
+
+      <!-- Submit -->
+      <ion-button
+        expand="block"
+        type="submit"
+        class="submit-btn"
+        [disabled]="isSubmitting()">
+        @if (isSubmitting()) {
+          <ion-spinner name="crescent" slot="start"></ion-spinner>
+          {{ STRINGS.newApplication.btnSubmitting }}
+        } @else {
+          <ion-icon slot="start" name="paper-plane-outline"></ion-icon>
+          {{ STRINGS.newApplication.btnSubmit }}
+        }
+      </ion-button>
+
+    </form>
+  </div>
+
+</ion-content>
