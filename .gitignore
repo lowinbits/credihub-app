@@ -1,0 +1,78 @@
+# ========================
+# Node
+# ========================
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# ========================
+# Angular / Ionic / Capacitor
+# ========================
+/frontend/credihub-frontend/dist/
+/frontend/credihub-frontend/www/
+/frontend/credihub-frontend/tmp/
+/frontend/credihub-frontend/out-tsc/
+/frontend/credihub-frontend/coverage/
+/frontend/credihub-frontend/.angular/
+/frontend/credihub-frontend/.ionic/
+/frontend/credihub-frontend/.nx/
+/frontend/credihub-frontend/.sourcemaps/
+/frontend/credihub-frontend/.versions/
+/frontend/credihub-frontend/platforms/
+/frontend/credihub-frontend/plugins/
+/frontend/credihub-frontend/bazel-out/
+
+# ========================
+# Java / Maven / Spring Boot
+# ========================
+target/
+*.class
+*.jar
+*.war
+*.ear
+.mvn/wrapper/maven-wrapper.jar
+
+# ========================
+# Variables de entorno
+# ========================
+.env
+.env.*
+!.env.example
+
+# Angular environments (se tienen que utilizar los archivos .example.ts como template)
+/frontend/credihub-frontend/src/environments/environment.ts
+/frontend/credihub-frontend/src/environments/environment.prod.ts
+
+# ========================
+# IDEs
+# ========================
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.classpath
+.project
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# ========================
+# Sistema operativo
+# ========================
+.DS_Store
+Thumbs.db
+$RECYCLE.BIN/
+*.log
+
+# ========================
+# Temporales
+# ========================
+*.tmp
+*.tmp.*
+*~
+*.sw[mnpcod]
