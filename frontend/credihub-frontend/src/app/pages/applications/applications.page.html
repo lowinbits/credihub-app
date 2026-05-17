@@ -1,0 +1,101 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>{{ STRINGS.applications.title }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Filtros -->
+  <div class="filter-bar">
+    <ion-segment [value]="activeFilter()" (ionChange)="onFilterChange($event)">
+      <ion-segment-button value="ALL">
+        <ion-label>{{ STRINGS.applications.filterAll }}</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="PENDING">
+        <ion-label>{{ STRINGS.applications.filterPending }}</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="APPROVED">
+        <ion-label>{{ STRINGS.applications.filterApproved }}</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="REJECTED">
+        <ion-label>{{ STRINGS.applications.filterRejected }}</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </div>
+
+  <!-- Skeleton loader -->
+  @if (isLoading()) {
+    <div class="list-container">
+      @for (i of [1, 2, 3]; track i) {
+        <ion-card class="skeleton-card">
+          <ion-card-header>
+            <ion-skeleton-text animated class="sk-subtitle"></ion-skeleton-text>
+            <ion-skeleton-text animated class="sk-badge"></ion-skeleton-text>
+          </ion-card-header>
+          <ion-card-content>
+            <ion-skeleton-text animated class="sk-amount"></ion-skeleton-text>
+            <ion-skeleton-text animated class="sk-meta"></ion-skeleton-text>
+          </ion-card-content>
+        </ion-card>
+      }
+    </div>
+  }
+
+  <!-- Error -->
+  @if (error()) {
+    <div class="state-center">
+      <ion-text color="danger">
+        <p>{{ error() }}</p>
+      </ion-text>
+    </div>
+  }
+
+  <!-- Lista -->
+  @if (!isLoading() && !error()) {
+    <div class="list-container">
+
+      @for (app of applications(); track app.id) {
+        <ion-card class="app-card">
+          <ion-card-header>
+            <ion-card-subtitle>{{ app.cedula }} · {{ app.creadoEn | date:'dd/MM/yyyy' }}</ion-card-subtitle>
+            <app-status-badge [status]="app.estado" />
+          </ion-card-header>
+
+          <ion-card-content>
+            <p class="app-amount">{{ app.monto | currencyPan }}</p>
+            <p class="app-meta">{{ app.plazoMeses }} meses</p>
+
+            @if (app.estado === ApplicationStatus.PENDING) {
+              <div class="action-row">
+                <ion-button fill="outline" color="success" size="small" (click)="onApprove(app)">
+                  <ion-icon slot="start" name="checkmark-outline"></ion-icon>
+                  {{ STRINGS.applications.btnApprove }}
+                </ion-button>
+                <ion-button fill="outline" color="danger" size="small" (click)="onReject(app)">
+                  <ion-icon slot="start" name="close-outline"></ion-icon>
+                  {{ STRINGS.applications.btnReject }}
+                </ion-button>
+              </div>
+            }
+          </ion-card-content>
+        </ion-card>
+
+      } @empty {
+        <div class="empty-state">
+          <div class="empty-icon-wrap">
+            <ion-icon name="document-text-outline"></ion-icon>
+          </div>
+          <h3 class="empty-title">{{ STRINGS.applications.emptyTitle }}</h3>
+          <p class="empty-message">{{ STRINGS.applications.emptyMessage }}</p>
+        </div>
+      }
+
+    </div>
+  }
+
+</ion-content>

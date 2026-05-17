@@ -1,0 +1,187 @@
+.filter-bar {
+  background: var(--ch-color-surface);
+  border-bottom: 1px solid var(--ch-color-border);
+  padding: 10px 16px;
+
+  ion-segment {
+    --background: var(--ch-color-background);
+  }
+
+  ion-segment-button {
+    --color:           var(--ch-color-text-secondary);
+    --color-checked:   #ffffff;
+    --indicator-color: var(--ch-color-primary);
+    font-size: 12px;
+    font-weight: 600;
+    min-height: 32px;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+}
+
+.list-container {
+  padding: 16px;
+}
+
+// ── Tarjeta de solicitud ──────────────────────────────────
+.app-card {
+  --background: var(--ch-color-surface);
+  border: 1px solid var(--ch-color-border);
+  border-radius: var(--ch-radius);
+  box-shadow: var(--ch-shadow-card);
+  margin: 0 0 12px;
+  cursor: pointer;
+  transition: box-shadow 200ms ease, transform 200ms ease;
+
+  &:hover {
+    box-shadow: 0 4px 16px rgba(30, 64, 175, 0.10);
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: var(--ch-shadow-card);
+  }
+}
+
+// Animación escalonada de entrada
+@for $i from 1 through 10 {
+  .app-card:nth-child(#{$i}) {
+    animation: card-enter 300ms ease #{($i - 1) * 50}ms both;
+  }
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+ion-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: 8px;
+}
+
+ion-card-subtitle {
+  font-size: 13px;
+  color: var(--ch-color-text-secondary);
+  margin: 0;
+}
+
+.app-amount {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ch-color-text-primary);
+  margin: 4px 0 2px;
+}
+
+.app-meta {
+  font-size: 13px;
+  color: var(--ch-color-text-secondary);
+  margin: 0;
+}
+
+.action-row {
+  display: flex;
+  gap: 4px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ch-color-border);
+
+  ion-button {
+    --border-radius: var(--ch-radius-sm);
+    flex: 1;
+  }
+}
+
+// ── Skeleton loader ───────────────────────────────────────
+.skeleton-card {
+  --background: var(--ch-color-surface);
+  border: 1px solid var(--ch-color-border);
+  border-radius: var(--ch-radius);
+  box-shadow: var(--ch-shadow-card);
+  margin: 0 0 12px;
+}
+
+.sk-subtitle {
+  width: 55%;
+  height: 13px;
+  border-radius: 4px;
+}
+
+.sk-badge {
+  width: 80px;
+  height: 22px;
+  border-radius: var(--ch-radius-sm);
+}
+
+.sk-amount {
+  width: 45%;
+  height: 26px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.sk-meta {
+  width: 25%;
+  height: 13px;
+  border-radius: 4px;
+}
+
+// ── Empty state ───────────────────────────────────────────
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 32px;
+  text-align: center;
+}
+
+.empty-icon-wrap {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--ch-color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+
+  ion-icon {
+    font-size: 32px;
+    color: var(--ch-color-text-muted);
+  }
+}
+
+.empty-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ch-color-text-primary);
+  margin: 0 0 6px;
+}
+
+.empty-message {
+  font-size: 14px;
+  color: var(--ch-color-text-secondary);
+  margin: 0;
+  max-width: 240px;
+}
+
+// ── Estado de error ───────────────────────────────────────
+.state-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 64px 24px;
+  text-align: center;
+}
