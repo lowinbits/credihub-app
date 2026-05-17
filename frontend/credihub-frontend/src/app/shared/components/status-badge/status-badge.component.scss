@@ -1,0 +1,35 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--ch-radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  &--pending {
+    background: var(--ch-warning-bg);
+    color: var(--ch-warning-text);
+    .dot { background: var(--ch-warning); }
+  }
+
+  &--approved {
+    background: var(--ch-success-bg);
+    color: var(--ch-success-text);
+    .dot { background: var(--ch-success); }
+  }
+
+  &--rejected {
+    background: var(--ch-danger-bg);
+    color: var(--ch-danger-text);
+    .dot { background: var(--ch-danger); }
+  }
+}
