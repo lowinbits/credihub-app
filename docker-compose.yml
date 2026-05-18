@@ -1,0 +1,28 @@
+services:
+
+  backend:
+    build:
+      context: ./backend/credihub-management
+      dockerfile: Dockerfile
+    container_name: credihub-backend
+    env_file: .env
+    ports:
+      - "8080:8080"
+    networks:
+      - credihub-net
+
+  frontend:
+    build:
+      context: ./frontend/credihub-frontend
+      dockerfile: Dockerfile
+    container_name: credihub-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - credihub-net
+
+networks:
+  credihub-net:
+    driver: bridge

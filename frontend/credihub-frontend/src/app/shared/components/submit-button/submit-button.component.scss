@@ -1,0 +1,9 @@
+.submit-btn {
+  margin-top: 28px;
+  --border-radius: var(--ch-radius);
+  --background: linear-gradient(135deg, var(--ch-color-primary) 0%, #3B82F6 100%);
+  --background-activated: var(--ch-color-primary);
+  --box-shadow: 0 4px 16px rgba(30, 64, 175, 0.30);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}

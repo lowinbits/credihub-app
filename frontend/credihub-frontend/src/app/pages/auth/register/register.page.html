@@ -1,0 +1,69 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>{{ STRINGS.auth.registerTitle }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <app-page-hero
+    iconName="person-add-outline"
+    [title]="STRINGS.auth.registerHeroTitle"
+    [subtitle]="STRINGS.auth.registerHeroSubtitle"
+  />
+
+  <div class="auth-card">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+      <!-- Usuario -->
+      <div class="field-group" [class.field-group--error]="hasError('username')">
+        <label class="field-label">{{ STRINGS.auth.usernameLabel }} <span class="required">*</span></label>
+        <ion-item class="field-item">
+          <ion-input
+            formControlName="username"
+            type="text"
+            [placeholder]="STRINGS.auth.usernamePlaceholder"
+            autocomplete="username">
+          </ion-input>
+        </ion-item>
+        @if (hasError('username')) {
+          <p class="field-hint field-hint--error">{{ STRINGS.auth.errorUsernameMin }}</p>
+        }
+      </div>
+
+      <!-- Contraseña -->
+      <div class="field-group" [class.field-group--error]="hasError('password')">
+        <label class="field-label">{{ STRINGS.auth.passwordLabel }} <span class="required">*</span></label>
+        <ion-item class="field-item">
+          <ion-input
+            formControlName="password"
+            [type]="showPassword() ? 'text' : 'password'"
+            [placeholder]="STRINGS.auth.passwordPlaceholder"
+            autocomplete="new-password">
+          </ion-input>
+          <ion-button slot="end" fill="clear" class="eye-btn" (click)="togglePassword()">
+            <ion-icon [name]="showPassword() ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+          </ion-button>
+        </ion-item>
+        @if (hasError('password')) {
+          <p class="field-hint field-hint--error">{{ STRINGS.auth.errorPasswordMin }}</p>
+        }
+      </div>
+
+      <!-- Submit -->
+      <app-submit-button
+        [isSubmitting]="isSubmitting()"
+        [label]="STRINGS.auth.btnRegister"
+        [loadingLabel]="STRINGS.auth.btnRegistering"
+        iconName="person-add-outline"
+      />
+
+    </form>
+
+    <p class="auth-link">
+      {{ STRINGS.auth.hasAccount }}
+      <a routerLink="/auth/login">{{ STRINGS.auth.loginLink }}</a>
+    </p>
+  </div>
+
+</ion-content>

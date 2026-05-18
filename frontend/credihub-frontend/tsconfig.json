@@ -4,6 +4,8 @@
   "compilerOptions": {
     "baseUrl": "./",
     "outDir": "./dist/out-tsc",
+    "types": ["jasmine"],
+    "ignoreDeprecations": "5.0",
     "forceConsistentCasingInFileNames": true,
     "esModuleInterop": true,
     "strict": true,

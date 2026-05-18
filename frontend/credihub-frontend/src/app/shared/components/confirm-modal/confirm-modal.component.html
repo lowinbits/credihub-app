@@ -1,0 +1,68 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button fill="clear" (click)="dismiss()">
+        <ion-icon slot="icon-only" name="close-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>
+      <div class="modal-title-inner">
+        <span class="modal-title-icon"
+              [class.modal-title-icon--approve]="isApprove"
+              [class.modal-title-icon--reject]="!isApprove">
+          <ion-icon [name]="isApprove ? 'checkmark-outline' : 'close-outline'"></ion-icon>
+        </span>
+        {{ isApprove ? STRINGS.confirmModal.titleApprove : STRINGS.confirmModal.titleReject }}
+      </div>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Resumen -->
+  <div class="summary-grid">
+    <div class="summary-cell">
+      <p class="summary-label">{{ STRINGS.confirmModal.summaryLabelCedula }}</p>
+      <p class="summary-value">{{ application.cedula }}</p>
+    </div>
+    <div class="summary-cell">
+      <p class="summary-label">{{ STRINGS.confirmModal.summaryLabelMonto }}</p>
+      <p class="summary-value">{{ application.monto | currencyPan }}</p>
+    </div>
+    <div class="summary-cell">
+      <p class="summary-label">{{ STRINGS.confirmModal.summaryLabelPlazo }}</p>
+      <p class="summary-value">{{ application.plazoMeses }}m</p>
+    </div>
+  </div>
+
+  <!-- Comentario -->
+  <div class="comment-wrap">
+    <label class="comment-label">
+      {{ STRINGS.confirmModal.commentLabel }} <span class="required">*</span>
+    </label>
+    <ion-item class="comment-item">
+      <ion-textarea
+        [placeholder]="STRINGS.confirmModal.commentPlaceholder"
+        [rows]="4"
+        (ionInput)="onCommentChange($event)">
+      </ion-textarea>
+    </ion-item>
+    <p class="comment-hint">{{ STRINGS.confirmModal.commentHint }}</p>
+  </div>
+
+  <!-- Confirmar -->
+  <ion-button
+    expand="block"
+    class="confirm-btn"
+    [class.confirm-btn--approve]="isApprove"
+    [class.confirm-btn--reject]="!isApprove"
+    [disabled]="!canSubmit()"
+    (click)="confirm()">
+    <ion-icon slot="start"
+      [name]="isApprove ? 'checkmark-circle-outline' : 'close-circle-outline'">
+    </ion-icon>
+    {{ isApprove ? STRINGS.confirmModal.btnApprove : STRINGS.confirmModal.btnReject }}
+  </ion-button>
+
+</ion-content>
