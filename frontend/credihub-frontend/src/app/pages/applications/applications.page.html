@@ -1,0 +1,87 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>{{ STRINGS.applications.title }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()" fill="clear">
+        <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Filtros -->
+  <div class="filter-bar">
+    <ion-segment [value]="activeFilter()" (ionChange)="onFilterChange($event)">
+      <ion-segment-button value="ALL">
+        <ion-label>{{ STRINGS.applications.filterAll }}</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="PENDING">
+        <ion-label>{{ STRINGS.applications.filterPending }}</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="APPROVED">
+        <ion-label>{{ STRINGS.applications.filterApproved }}</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="REJECTED">
+        <ion-label>{{ STRINGS.applications.filterRejected }}</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </div>
+
+  <!-- Skeleton loader -->
+  @if (isLoading()) {
+    <div class="list-container">
+      @for (i of [1, 2, 3]; track i) {
+        <ion-card class="skeleton-card">
+          <ion-card-header>
+            <ion-skeleton-text animated class="sk-subtitle"></ion-skeleton-text>
+            <ion-skeleton-text animated class="sk-badge"></ion-skeleton-text>
+          </ion-card-header>
+          <ion-card-content>
+            <ion-skeleton-text animated class="sk-amount"></ion-skeleton-text>
+            <ion-skeleton-text animated class="sk-meta"></ion-skeleton-text>
+          </ion-card-content>
+        </ion-card>
+      }
+    </div>
+  }
+
+  <!-- Error -->
+  @if (error()) {
+    <div class="state-center">
+      <ion-text color="danger">
+        <p>{{ error() }}</p>
+      </ion-text>
+    </div>
+  }
+
+  <!-- Lista -->
+  @if (!isLoading() && !error()) {
+    <div class="list-container">
+
+      @for (app of applications(); track app.id) {
+        <app-application-card
+          [app]="app"
+          (approve)="onApprove($event)"
+          (reject)="onReject($event)"
+        />
+
+      } @empty {
+        <div class="empty-state">
+          <div class="empty-icon-wrap">
+            <ion-icon name="document-text-outline"></ion-icon>
+          </div>
+          <h3 class="empty-title">{{ STRINGS.applications.emptyTitle }}</h3>
+          <p class="empty-message">{{ STRINGS.applications.emptyMessage }}</p>
+        </div>
+      }
+
+    </div>
+  }
+
+</ion-content>

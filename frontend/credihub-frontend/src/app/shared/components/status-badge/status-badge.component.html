@@ -1,0 +1,7 @@
+<span class="badge"
+  [class.badge--pending]="status() === ApplicationStatus.PENDING"
+  [class.badge--approved]="status() === ApplicationStatus.APPROVED"
+  [class.badge--rejected]="status() === ApplicationStatus.REJECTED">
+  <span class="dot"></span>
+  {{ label() }}
+</span>

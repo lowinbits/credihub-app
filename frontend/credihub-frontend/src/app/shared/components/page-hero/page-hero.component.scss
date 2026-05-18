@@ -1,0 +1,45 @@
+.page-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 36px 24px 16px;
+  text-align: center;
+  animation: hero-enter 400ms ease both;
+}
+
+.page-hero__icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--ch-color-primary) 0%, #2563EB 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  box-shadow: 0 8px 24px rgba(30, 64, 175, 0.28);
+
+  ion-icon {
+    font-size: 32px;
+    color: #ffffff;
+  }
+}
+
+.page-hero__title {
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--ch-color-text-primary);
+  margin: 0 0 6px;
+}
+
+.page-hero__subtitle {
+  font-size: 13px;
+  color: var(--ch-color-text-secondary);
+  margin: 0;
+  max-width: 280px;
+  line-height: 1.5;
+}
+
+@keyframes hero-enter {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

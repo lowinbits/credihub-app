@@ -1,0 +1,66 @@
+.app-card {
+  --background: var(--ch-color-surface);
+  border: 1px solid var(--ch-color-border);
+  border-radius: var(--ch-radius);
+  box-shadow: var(--ch-shadow-card);
+  margin: 0 0 12px;
+  cursor: pointer;
+  animation: card-enter 300ms ease both;
+  transition: box-shadow 200ms ease, transform 200ms ease;
+
+  &:hover {
+    box-shadow: 0 4px 16px rgba(30, 64, 175, 0.10);
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: var(--ch-shadow-card);
+  }
+}
+
+ion-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: 8px;
+}
+
+ion-card-subtitle {
+  font-size: 13px;
+  color: var(--ch-color-text-secondary);
+  margin: 0;
+}
+
+.app-amount {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ch-color-text-primary);
+  margin: 4px 0 2px;
+}
+
+.app-meta {
+  font-size: 13px;
+  color: var(--ch-color-text-secondary);
+  margin: 0;
+}
+
+.action-row {
+  display: flex;
+  gap: 4px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ch-color-border);
+
+  ion-button {
+    --border-radius: var(--ch-radius-sm);
+    flex: 1;
+  }
+}
+
+@keyframes card-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
