@@ -41,10 +41,6 @@ target/
 # Configuración local con credenciales reales
 **/application-local.yaml
 
-# Angular environments (se tienen que utilizar los archivos .example.ts como template)
-/frontend/credihub-frontend/src/environments/environment.ts
-/frontend/credihub-frontend/src/environments/environment.prod.ts
-
 # ========================
 # IDEs
 # ========================
