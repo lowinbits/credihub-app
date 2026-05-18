@@ -1,32 +1,31 @@
 import { Component, ChangeDetectionStrategy, OnInit, signal, inject } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import {
   IonHeader, IonToolbar, IonTitle, IonContent,
   IonSegment, IonSegmentButton, IonLabel,
-  IonCard, IonCardHeader, IonCardSubtitle, IonCardContent,
-  IonButton, IonIcon, IonText, IonSkeletonText,
+  IonCard, IonCardHeader, IonCardContent,
+  IonButton, IonButtons, IonIcon, IonText, IonSkeletonText,
   IonRefresher, IonRefresherContent,
   ModalController, ToastController,
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
-import { checkmarkOutline, closeOutline, documentTextOutline } from 'ionicons/icons';
+import { checkmarkOutline, closeOutline, documentTextOutline, logOutOutline } from 'ionicons/icons';
 
 import { ApplicationService } from '../../core/services/application.service';
+import { AuthService } from '../../core/services/auth.service';
 import { STRINGS } from '../../core/constants/strings';
 import { CreditApplication, ApplicationStatus } from '../../core/models/application.model';
-import { StatusBadgeComponent } from '../../shared/components/status-badge/status-badge.component';
+import { ApplicationCardComponent } from '../../shared/components/application-card/application-card.component';
 import { ConfirmModalComponent } from '../../shared/components/confirm-modal/confirm-modal.component';
-import { CurrencyPanPipe } from '../../shared/pipes/currency-pan.pipe';
 
 @Component({
   selector: 'app-applications',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    DatePipe, CurrencyPanPipe, StatusBadgeComponent,
+    ApplicationCardComponent,
     IonHeader, IonToolbar, IonTitle, IonContent,
     IonSegment, IonSegmentButton, IonLabel,
-    IonCard, IonCardHeader, IonCardSubtitle, IonCardContent,
-    IonButton, IonIcon, IonText, IonSkeletonText,
+    IonCard, IonCardHeader, IonCardContent,
+    IonButton, IonButtons, IonIcon, IonText, IonSkeletonText,
     IonRefresher, IonRefresherContent,
   ],
   templateUrl: './applications.page.html',
@@ -34,6 +33,7 @@ import { CurrencyPanPipe } from '../../shared/pipes/currency-pan.pipe';
 })
 export class ApplicationsPage implements OnInit {
   private readonly service     = inject(ApplicationService);
+  private readonly authService = inject(AuthService);
   private readonly modalCtrl   = inject(ModalController);
   private readonly toastCtrl   = inject(ToastController);
 
@@ -46,7 +46,11 @@ export class ApplicationsPage implements OnInit {
   protected readonly STRINGS = STRINGS;
 
   constructor() {
-    addIcons({ checkmarkOutline, closeOutline, documentTextOutline });
+    addIcons({ checkmarkOutline, closeOutline, documentTextOutline, logOutOutline });
+  }
+
+  logout() {
+    this.authService.logout();
   }
 
   ngOnInit() {

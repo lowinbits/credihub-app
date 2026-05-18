@@ -1,0 +1,24 @@
+<ion-card class="app-card">
+  <ion-card-header>
+    <ion-card-subtitle>{{ app().cedula }} · {{ app().creadoEn | date:'dd/MM/yyyy' }}</ion-card-subtitle>
+    <app-status-badge [status]="app().estado" />
+  </ion-card-header>
+
+  <ion-card-content>
+    <p class="app-amount">{{ app().monto | currencyPan }}</p>
+    <p class="app-meta">{{ app().plazoMeses }} meses</p>
+
+    @if (app().estado === ApplicationStatus.PENDING) {
+      <div class="action-row">
+        <ion-button fill="outline" color="success" size="small" (click)="approve.emit(app())">
+          <ion-icon slot="start" name="checkmark-outline"></ion-icon>
+          {{ STRINGS.applications.btnApprove }}
+        </ion-button>
+        <ion-button fill="outline" color="danger" size="small" (click)="reject.emit(app())">
+          <ion-icon slot="start" name="close-outline"></ion-icon>
+          {{ STRINGS.applications.btnReject }}
+        </ion-button>
+      </div>
+    }
+  </ion-card-content>
+</ion-card>
