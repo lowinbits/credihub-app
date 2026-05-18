@@ -100,7 +100,7 @@ credihub/
 
 ```bash
 git clone <url-del-repositorio>
-cd credihub
+cd credihub-app
 ```
 
 ### 2. Configurar las variables de entorno
