@@ -6,14 +6,11 @@
 
 <ion-content>
 
-  <!-- Hero header -->
-  <div class="form-hero">
-    <div class="hero-icon-wrap">
-      <ion-icon name="document-text-outline"></ion-icon>
-    </div>
-    <h2 class="hero-title">{{ STRINGS.newApplication.heroTitle }}</h2>
-    <p class="hero-subtitle">{{ STRINGS.newApplication.heroSubtitle }}</p>
-  </div>
+  <app-page-hero
+    iconName="document-text-outline"
+    [title]="STRINGS.newApplication.heroTitle"
+    [subtitle]="STRINGS.newApplication.heroSubtitle"
+  />
 
   <!-- Form card -->
   <div class="form-card">
@@ -93,19 +90,12 @@
       </div>
 
       <!-- Submit -->
-      <ion-button
-        expand="block"
-        type="submit"
-        class="submit-btn"
-        [disabled]="isSubmitting()">
-        @if (isSubmitting()) {
-          <ion-spinner name="crescent" slot="start"></ion-spinner>
-          {{ STRINGS.newApplication.btnSubmitting }}
-        } @else {
-          <ion-icon slot="start" name="paper-plane-outline"></ion-icon>
-          {{ STRINGS.newApplication.btnSubmit }}
-        }
-      </ion-button>
+      <app-submit-button
+        [isSubmitting]="isSubmitting()"
+        [label]="STRINGS.newApplication.btnSubmit"
+        [loadingLabel]="STRINGS.newApplication.btnSubmitting"
+        iconName="paper-plane-outline"
+      />
 
     </form>
   </div>

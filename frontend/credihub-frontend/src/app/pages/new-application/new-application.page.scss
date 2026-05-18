@@ -1,50 +1,3 @@
-// ── Hero header ───────────────────────────────────────────
-.form-hero {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 32px 24px 16px;
-  text-align: center;
-  animation: hero-enter 400ms ease both;
-}
-
-.hero-icon-wrap {
-  width: 64px;
-  height: 64px;
-  border-radius: 16px;
-  background: linear-gradient(135deg, var(--ch-color-primary) 0%, #3B82F6 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 14px;
-  box-shadow: 0 8px 24px rgba(30, 64, 175, 0.25);
-
-  ion-icon {
-    font-size: 30px;
-    color: #ffffff;
-  }
-}
-
-.hero-title {
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--ch-color-text-primary);
-  margin: 0 0 6px;
-}
-
-.hero-subtitle {
-  font-size: 13px;
-  color: var(--ch-color-text-secondary);
-  margin: 0;
-  max-width: 280px;
-  line-height: 1.5;
-}
-
-@keyframes hero-enter {
-  from { opacity: 0; transform: translateY(-10px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
 // ── Form card ─────────────────────────────────────────────
 .form-card {
   background: var(--ch-color-surface);
@@ -150,18 +103,3 @@
   }
 }
 
-// ── Submit button ─────────────────────────────────────────
-.submit-btn {
-  margin-top: 32px;
-  --border-radius: var(--ch-radius);
-  --background: linear-gradient(135deg, var(--ch-color-primary) 0%, #3B82F6 100%);
-  --background-activated: var(--ch-color-primary);
-  --box-shadow: 0 4px 16px rgba(30, 64, 175, 0.30);
-  font-weight: 700;
-  letter-spacing: 0.3px;
-  transition: transform 150ms ease;
-
-  &:not([disabled]):active {
-    transform: scale(0.98);
-  }
-}

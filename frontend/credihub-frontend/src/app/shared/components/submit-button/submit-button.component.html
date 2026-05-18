@@ -1,0 +1,13 @@
+<ion-button
+  expand="block"
+  type="submit"
+  class="submit-btn"
+  [disabled]="isSubmitting()">
+  @if (isSubmitting()) {
+    <ion-spinner name="crescent" slot="start"></ion-spinner>
+    {{ loadingLabel() }}
+  } @else {
+    <ion-icon slot="start" [name]="iconName()"></ion-icon>
+    {{ label() }}
+  }
+</ion-button>

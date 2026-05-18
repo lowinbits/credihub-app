@@ -2,15 +2,16 @@ import { Component, ChangeDetectionStrategy, signal, inject } from '@angular/cor
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import {
   IonHeader, IonToolbar, IonTitle, IonContent,
-  IonItem, IonInput,
-  IonButton, IonSpinner, IonIcon,
+  IonItem, IonInput, IonIcon,
   ToastController,
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import {
-  documentTextOutline, idCardOutline, cashOutline,
-  calendarOutline, paperPlaneOutline, alertCircleOutline,
+  idCardOutline, cashOutline,
+  calendarOutline, alertCircleOutline,
 } from 'ionicons/icons';
+import { PageHeroComponent } from '../../shared/components/page-hero/page-hero.component';
+import { SubmitButtonComponent } from '../../shared/components/submit-button/submit-button.component';
 
 import { ApplicationService } from '../../core/services/application.service';
 import { STRINGS } from '../../core/constants/strings';
@@ -20,9 +21,9 @@ import { STRINGS } from '../../core/constants/strings';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     ReactiveFormsModule,
+    PageHeroComponent, SubmitButtonComponent,
     IonHeader, IonToolbar, IonTitle, IonContent,
-    IonItem, IonInput,
-    IonButton, IonSpinner, IonIcon,
+    IonItem, IonInput, IonIcon,
   ],
   templateUrl: './new-application.page.html',
   styleUrls: ['./new-application.page.scss'],
@@ -33,7 +34,7 @@ export class NewApplicationPage {
   private readonly toastCtrl   = inject(ToastController);
 
   constructor() {
-    addIcons({ documentTextOutline, idCardOutline, cashOutline, calendarOutline, paperPlaneOutline, alertCircleOutline });
+    addIcons({ idCardOutline, cashOutline, calendarOutline, alertCircleOutline });
   }
 
   protected readonly STRINGS = STRINGS;
