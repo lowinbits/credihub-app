@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
@@ -12,9 +12,8 @@ import {
 @Injectable({ providedIn: 'root' })
 export class ApplicationService {
 
+  private readonly http = inject(HttpClient);
   private readonly base = `${environment.apiUrl}/api/v1/applications`;
-
-  constructor(private http: HttpClient) {}
 
   create(data: CreateApplicationRequest): Observable<CreditApplication> {
     return this.http.post<CreditApplication>(this.base, data);

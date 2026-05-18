@@ -32,9 +32,9 @@ export class ConfirmModalComponent {
     addIcons({ closeOutline, checkmarkOutline, checkmarkCircleOutline, closeCircleOutline });
   }
 
-  // @Input porque Ionic pasa componentProps por asignación directa, no por binding Angular
   protected readonly STRINGS = STRINGS;
 
+  // @Input porque Ionic pasa componentProps por asignación directa, no por binding Angular
   @Input() application!: CreditApplication;
   @Input() action!: 'APPROVE' | 'REJECT';
 
