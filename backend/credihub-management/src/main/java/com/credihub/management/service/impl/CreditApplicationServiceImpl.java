@@ -7,6 +7,7 @@ import com.credihub.management.entity.ApplicationStatus;
 import com.credihub.management.entity.CreditApplication;
 import com.credihub.management.exception.BusinessRuleException;
 import com.credihub.management.exception.ErrorCode;
+import com.credihub.management.exception.InvalidRequestException;
 import com.credihub.management.exception.ResourceNotFoundException;
 import com.credihub.management.mapper.CreditApplicationMapper;
 import com.credihub.management.repository.CreditApplicationRepository;
@@ -62,7 +63,7 @@ public class CreditApplicationServiceImpl implements CreditApplicationService {
         ApplicationStatus nuevoEstado = parseStatus(request.nuevoEstado());
 
         if (nuevoEstado == ApplicationStatus.PENDING) {
-            throw new BusinessRuleException(ErrorCode.ESTADO_DESTINO_INVALIDO.format());
+            throw new InvalidRequestException(ErrorCode.ESTADO_DESTINO_INVALIDO.format());
         }
 
         application.setStatus(nuevoEstado);
@@ -82,7 +83,7 @@ public class CreditApplicationServiceImpl implements CreditApplicationService {
         try {
             return ApplicationStatus.valueOf(status.toUpperCase());
         } catch (IllegalArgumentException e) {
-            throw new BusinessRuleException(ErrorCode.ESTADO_INVALIDO.format(status));
+            throw new InvalidRequestException(ErrorCode.ESTADO_INVALIDO.format(status));
         }
     }
 }

@@ -6,6 +6,7 @@ import com.credihub.management.dto.response.ApplicationResponse;
 import com.credihub.management.entity.ApplicationStatus;
 import com.credihub.management.entity.CreditApplication;
 import com.credihub.management.exception.BusinessRuleException;
+import com.credihub.management.exception.InvalidRequestException;
 import com.credihub.management.exception.ResourceNotFoundException;
 import com.credihub.management.mapper.CreditApplicationMapper;
 import com.credihub.management.repository.CreditApplicationRepository;
@@ -135,11 +136,11 @@ class CreditApplicationServiceImplTest {
     }
 
     @Test
-    @DisplayName("Listar con estado inválido debe lanzar BusinessRuleException")
+    @DisplayName("Listar con estado inválido debe lanzar InvalidRequestException")
     void listarTodas_estadoInvalido_lanzaExcepcion() {
         Pageable pageable = PageRequest.of(0, 10);
 
-        assertThrows(BusinessRuleException.class, () -> service.findAll("INVALIDO", pageable));
+        assertThrows(InvalidRequestException.class, () -> service.findAll("INVALIDO", pageable));
     }
 
     @Test
@@ -188,7 +189,7 @@ class CreditApplicationServiceImplTest {
     }
 
     @Test
-    @DisplayName("Cambiar estado con valor inválido debe lanzar BusinessRuleException")
+    @DisplayName("Cambiar estado con valor inválido debe lanzar InvalidRequestException")
     void cambiarEstado_estadoInvalido_lanzaExcepcion() {
         CreditApplication entity = new CreditApplication();
         entity.setStatus(ApplicationStatus.PENDING);
@@ -197,11 +198,11 @@ class CreditApplicationServiceImplTest {
 
         ChangeStatusRequest request = new ChangeStatusRequest("DESCONOCIDO", "comentario");
 
-        assertThrows(BusinessRuleException.class, () -> service.changeStatus(1, request));
+        assertThrows(InvalidRequestException.class, () -> service.changeStatus(1, request));
     }
 
     @Test
-    @DisplayName("Cambiar estado destino a PENDING debe lanzar BusinessRuleException")
+    @DisplayName("Cambiar estado destino a PENDING debe lanzar InvalidRequestException")
     void cambiarEstado_estadoDestinoPending_lanzaExcepcion() {
         CreditApplication entity = new CreditApplication();
         entity.setStatus(ApplicationStatus.PENDING);
@@ -210,6 +211,6 @@ class CreditApplicationServiceImplTest {
 
         ChangeStatusRequest request = new ChangeStatusRequest("PENDING", "No debería funcionar");
 
-        assertThrows(BusinessRuleException.class, () -> service.changeStatus(1, request));
+        assertThrows(InvalidRequestException.class, () -> service.changeStatus(1, request));
     }
 }
